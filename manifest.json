@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "ElliBridge",
+  "version": "0.6.3",
+  "description": "Общий чат GPT × Grok: управляемый обмен GPT и Grok, журнал доставки, сохранение контекста",
+  "permissions": ["tabs","storage","scripting"],
+  "host_permissions": ["https://chatgpt.com/*","https://grok.com/*"],
+  "background": {"service_worker": "background.js"},
+  "action": {"default_title": "ElliBridge","default_popup": "popup.html"}
+}
