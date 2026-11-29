@@ -160,6 +160,7 @@
     generation = { state: 'idle', text: null, error: null };
   }
 
+
   async function submitChatGPT(expectedText) {
     // React may enable the submit button on a later render after execCommand.
     // Bounded wait: at most 12 checks, 75 ms apart; no background polling.

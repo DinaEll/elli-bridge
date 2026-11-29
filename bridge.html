@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ElliBridge | Общий чат</title>
+<link rel="icon" href="icons/eb-32.png">
 <style>
 *{box-sizing:border-box}
 :root,[data-theme="dark"]{color-scheme:dark;--page:#11141b;--panel:#1a1e28;--card:#252b38;--you:#29364d;--field:#202632;--text:#f1f3f8;--muted:#a7afbf;--border:#353d4c;--button:#34425b;--button-hover:#405273;--focus:#90b8ff;--good:#9fe0bb;--bad:#ffb5b5}
@@ -34,15 +35,33 @@ button.primary:hover:not(:disabled){background:#2c5798}
 button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 @media(max-width:700px){.wrap{padding:10px 12px;overflow:auto;height:auto;min-height:100dvh}.chat{height:42dvh;flex:none;min-height:160px}.actions button{flex-grow:1}header{gap:8px}h1{font-size:19px}}@media(max-height:520px) and (min-width:701px){.wrap{padding-top:8px;padding-bottom:8px;gap:6px}.chat{min-height:45px}textarea{height:54px}.hint{font-size:11px}}
 .journal-panel{position:fixed;right:16px;top:16px;bottom:16px;width:min(470px,calc(100vw - 32px));z-index:5;background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 45px #0007;padding:15px;display:flex;flex-direction:column;gap:12px}.journal-panel[hidden]{display:none}.journal-head{display:flex;justify-content:space-between;align-items:center}.journal-entries{overflow:auto;flex:1}.journal-item{border-bottom:1px solid var(--border);padding:10px 0}.journal-item summary{cursor:pointer;line-height:1.5}.journal-item pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px system-ui,sans-serif;color:var(--muted);max-height:250px;overflow:auto}.next-step{background:var(--field)}
+
+/* v0.6.4 presentation layer */
+:root,[data-theme="dark"]{--page:#10141d;--panel:#171d29;--card:#202735;--you:#202735;--field:#1e2634;--text:#f2f4f9;--muted:#aeb8c9;--border:#364153;--button:#2a3548;--button-hover:#37465e;--focus:#8fb7ff;--good:#a1e5c4;--bad:#ffb5b5;--info:#a9caff;--good-bg:#162b28;--bad-bg:#332229;--info-bg:#1a293e;--good-border:#376955;--bad-border:#824c59;--info-border:#415d86;--user-accent:#64748b;--gpt-accent:#78adf7;--grok-accent:#bf96f4;--shadow:0 6px 24px #0002}
+[data-theme="light"]{--page:#f4f6fa;--panel:#ffffff;--card:#f0f3f9;--you:#f0f3f9;--field:#fff;--text:#20293a;--muted:#526079;--border:#cbd4e2;--button:#e7edf6;--button-hover:#d9e3f2;--focus:#336bc4;--good:#176347;--bad:#a62d38;--info:#235a9f;--good-bg:#e9f6ef;--bad-bg:#fceff0;--info-bg:#edf4ff;--good-border:#95c7ac;--bad-border:#e1a3ab;--info-border:#a9c5ed;--user-accent:#78879c;--gpt-accent:#4d8ee9;--grok-accent:#9b6bd3;--shadow:0 6px 24px #27334b0b}
+.wrap{width:100%;max-width:1440px;height:100dvh;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:14px;padding:18px 26px;overflow:hidden}
+.wrap:has(.journal-panel:not([hidden])){grid-template-columns:minmax(0,1fr) minmax(300px,380px)}
+header{grid-column:1/-1;min-width:0;padding:2px 0;gap:12px}h1{display:flex;align-items:center;gap:11px;font-size:24px;line-height:1.2}.brand{width:36px;height:36px;flex-shrink:0}.header-right{gap:14px}.theme-picker{gap:7px}select,#vaiName,#teoName{min-height:36px;border-radius:9px}#vaiName,#teoName{width:108px}select{padding-right:30px}
+.conversation{display:flex;flex-direction:column;min-width:0;min-height:0;gap:12px;overflow:auto;scrollbar-width:thin}
+.status{display:flex;align-items:center;gap:10px;padding:13px 15px;line-height:1.45;border-radius:11px;background:var(--panel)}.status.success{color:var(--text);background:var(--good-bg);border-color:var(--good-border)}.status.success .ui-icon{color:var(--good)}.status.progress{background:var(--info-bg);border-color:var(--info-border)}.status.progress .ui-icon{color:var(--info)}.status.error{background:var(--bad-bg);border-color:var(--bad-border);color:var(--bad)}.status strong{font-weight:700}.status .ui-icon{width:23px;height:23px;color:var(--muted)}
+.chat{background:transparent;border:0;border-radius:11px;padding:0 4px 0 0;min-height:100px;scrollbar-width:thin;scrollbar-color:var(--border) transparent;flex:1 1 0}.msg{display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;margin:0 0 12px;padding:16px 18px;border:1px solid var(--border);border-left:4px solid var(--user-accent);border-radius:12px;background:var(--card);line-height:1.55;box-shadow:var(--shadow)}.msg.you{background:var(--you);border-left-color:var(--user-accent)}.msg.vai{border-left:4px solid var(--gpt-accent)}.msg.teo{border-left:4px solid var(--grok-accent)}.msg:last-child{margin-bottom:0}.msg-content{min-width:0}.who{font-weight:700;margin-bottom:5px}.avatar{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:10px;background:#3a4659;color:#fff}.avatar.vai{background:#365983}.avatar.teo{background:#62477e}.avatar .ui-icon{width:25px;height:25px}.ui-icon{display:inline-block;width:18px;height:18px;flex:none;background:currentColor;mask:var(--glyph) center/contain no-repeat;vertical-align:middle}.ui-icon.user{--glyph:url('icons/user.svg')}.ui-icon.gpt{--glyph:url('icons/gpt.png')}.ui-icon.grok{--glyph:url('icons/grok.png')}.ui-icon.system{--glyph:url('icons/system.svg')}.ui-icon.check{--glyph:url('icons/check.svg')}.ui-icon.info{--glyph:url('icons/info.svg')}.ui-icon.error{--glyph:url('icons/error.svg')}.ui-icon.book{--glyph:url('icons/book.svg')}.ui-icon.refresh{--glyph:url('icons/refresh.svg')}
+.next-wrap{display:flex;gap:10px;align-items:center;padding:11px 14px;border:1px solid var(--border);border-radius:11px;background:var(--panel);flex:none}.next-wrap:has(#next-step[hidden]){display:none}.next-wrap>.ui-icon{width:22px;height:22px;color:var(--info)}.next-step{padding:0;border:0;background:transparent;font-size:13px;line-height:1.5}.empty-chat{background:var(--panel);border:1px dashed var(--border);border-radius:12px;padding:20px;margin-top:0}.empty-chat[hidden]{display:none}
+textarea{height:82px;padding:13px 15px;border-radius:11px;line-height:1.45;resize:vertical;max-height:30dvh}button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:10px 15px;border-radius:10px;font-weight:550;white-space:normal;line-height:1.25}button.primary{background:#2563d5;border-color:#2563d5}button.primary:hover:not(:disabled){background:#1d54bd}.actions{gap:8px}.hint{font-size:12px;line-height:1.4;padding-bottom:1px}
+.journal-panel{position:static;width:auto;min-width:0;min-height:0;max-height:100%;padding:16px;background:var(--panel);border-radius:13px;box-shadow:var(--shadow);gap:14px;overflow:hidden;grid-column:2;grid-row:2}.journal-panel[hidden]{display:none}.journal-head{gap:8px}.journal-head strong{display:flex;align-items:center;gap:8px;font-size:19px}.journal-head .ui-icon{width:22px;height:22px}.journal-head button{min-height:32px;width:32px;padding:4px;background:transparent}.journal-entries{min-height:0;overflow:auto;scrollbar-width:thin}.journal-item{border:1px solid var(--border);border-radius:10px;background:var(--card);padding:11px;margin:0 0 9px}.journal-item summary{display:block;cursor:pointer;list-style:none}.journal-item summary::-webkit-details-marker{display:none}.journal-top{display:flex;align-items:flex-start;gap:8px}.journal-top .avatar{width:30px;height:30px;border-radius:7px}.journal-top .avatar .ui-icon{width:18px;height:18px}.journal-meta{flex:1;min-width:0}.journal-route{font-weight:650;font-size:13px;overflow-wrap:anywhere;line-height:1.4}.journal-time{font-size:11px;color:var(--muted);white-space:nowrap;margin-top:3px}.journal-state{display:inline-block;font-size:11px;font-weight:650;padding:2px 7px;border-radius:5px;margin-top:4px;background:var(--field);color:var(--muted);border:1px solid var(--border)}.journal-state.sent{color:var(--info);background:var(--info-bg);border-color:var(--info-border)}.journal-state.received{color:var(--good);background:var(--good-bg);border-color:var(--good-border)}.journal-state.failed{color:var(--bad);background:var(--bad-bg);border-color:var(--bad-border)}.journal-preview{font-size:12px;color:var(--muted);line-height:1.45;margin:8px 0 0 38px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}.journal-item[open] .journal-preview{display:none}.journal-item pre{font:13px/1.5 system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;max-height:280px;overflow:auto;padding:10px 0 0;margin:10px 0 0;border-top:1px solid var(--border);color:var(--text)}.journal-item summary:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:5px}
+@media(max-width:850px){.wrap,.wrap:has(.journal-panel:not([hidden])){height:auto;min-height:100dvh;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;overflow:visible;padding:12px;gap:12px}.conversation{min-height:calc(100dvh - 120px);overflow:visible}.chat{flex:1 1 auto;height:46dvh;min-height:160px}.journal-panel{grid-row:auto;grid-column:1;max-height:65dvh;min-height:220px}.header-right{gap:8px}.msg{padding:12px;grid-template-columns:34px minmax(0,1fr);gap:9px}.avatar{width:34px;height:34px}.avatar .ui-icon{width:21px;height:21px}.actions button{flex-grow:1}h1{font-size:21px}}
+@media(max-height:600px) and (min-width:851px){.wrap{padding:8px 16px;gap:8px}.conversation{gap:7px}.chat{min-height:65px}textarea{height:56px}.status,.next-wrap{padding:8px 11px}.actions button{min-height:36px;padding:7px 10px}}
+/* v0.6.5: keep the complete rounded focus ring inside the field. */
+#message:focus{outline:none;border-color:var(--focus);box-shadow:inset 0 0 0 2px var(--focus)}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-<h1>ElliBridge <span class="muted">| общий чат</span></h1>
+<h1><img class="brand" src="icons/eb.svg" alt=""><span>ElliBridge <span class="muted">| общий чат</span></span></h1>
 <div class="header-right">
-<label class="theme-picker" for="vaiName">GPT <input id="vaiName" maxlength="32" value="Вай" aria-label="Имя GPT"></label>
-<label class="theme-picker" for="teoName">Grok <input id="teoName" maxlength="32" value="Тео" aria-label="Имя Grok"></label>
+<label class="theme-picker" for="vaiName">GPT <input id="vaiName" maxlength="32" value="GPT" aria-label="Имя GPT"></label>
+<label class="theme-picker" for="teoName">Grok <input id="teoName" maxlength="32" value="Grok" aria-label="Имя Grok"></label>
+
 <label class="theme-picker" for="theme">Тема
 <select id="theme" aria-label="Тема оформления">
 <option value="system">Система</option>
@@ -51,23 +70,25 @@ button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-vis
 </select></label>
 </div>
 </header>
+<main class="conversation">
 <div id="status" class="status" role="status">Проверяем подключение…</div>
 <div id="chat" class="chat" aria-live="polite"></div>
 <div id="empty-chat" class="empty-chat" hidden>Здесь появится переписка. Привяжи вкладки ChatGPT и Grok через расширение, затем отправь первую реплику.</div>
-<div id="next-step" class="next-step" hidden></div>
+<div class="next-wrap"><span class="ui-icon info" aria-hidden="true"></span><div id="next-step" class="next-step" hidden></div></div>
 <textarea id="message" aria-label="Твоя реплика" placeholder="Напиши свою реплику…"></textarea>
 <div class="actions">
 <button id="start" class="primary">Отправить мою реплику</button>
 <button id="continue">Продолжить без реплики</button>
 <button id="stop" disabled>Остановить</button>
 <button id="clear">Очистить историю</button>
-<button id="journal-toggle" aria-expanded="false">Журнал</button>
-<button id="refresh" title="Обновить данные">↻ Обновить</button>
+<button id="journal-toggle" aria-expanded="false"><span class="ui-icon book" aria-hidden="true"></span> Журнал</button>
+<button id="refresh" title="Обновить данные"><span class="ui-icon refresh" aria-hidden="true"></span> Обновить</button>
 </div>
 <div class="hint" id="mode-hint">Один запуск: GPT → Grok. Продолжение только по твоему действию.</div>
+</main>
 <aside id="journal-panel" class="journal-panel" hidden aria-label="Журнал доставки">
-<div class="journal-head"><strong>Журнал доставки</strong><button id="journal-close" aria-label="Закрыть журнал">✕</button></div>
-<div class="hint">Время, отправитель, получатель и статус. Нажми на запись, чтобы увидеть переданный текст.</div>
+<div class="journal-head"><strong><span class="ui-icon book" aria-hidden="true"></span> Журнал доставки</strong><button id="journal-close" aria-label="Закрыть журнал">✕</button></div>
+<div class="hint">История передачи сообщений. Нажми на карточку, чтобы раскрыть полный текст.</div>
 <div id="journal-entries" class="journal-entries"></div>
 </aside>
 </div>

@@ -1,10 +1,34 @@
 {
   "manifest_version": 3,
   "name": "ElliBridge",
-  "version": "0.6.3",
-  "description": "Общий чат GPT × Grok: управляемый обмен GPT и Grok, журнал доставки, сохранение контекста",
-  "permissions": ["tabs","storage","scripting"],
-  "host_permissions": ["https://chatgpt.com/*","https://grok.com/*"],
-  "background": {"service_worker": "background.js"},
-  "action": {"default_title": "ElliBridge","default_popup": "popup.html"}
+  "version": "0.6.5",
+  "description": "ElliBridge: общий чат GPT и Grok, управляемый обмен сообщениями и журнал доставки.",
+  "permissions": [
+    "tabs",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://grok.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "ElliBridge",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/eb-16.png",
+      "32": "icons/eb-32.png",
+      "48": "icons/eb-48.png",
+      "128": "icons/eb-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/eb-16.png",
+    "32": "icons/eb-32.png",
+    "48": "icons/eb-48.png",
+    "128": "icons/eb-128.png"
+  }
 }
